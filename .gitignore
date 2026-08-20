@@ -1,0 +1,11 @@
+# 隐私与构建产物：不要提交
+photos.enc
+photos_small/
+照片/
+照片压缩/
+photos.captions.json
+deploy/
+screenshot-*.png
+serve.log
+*.ps1
+.DS_Store

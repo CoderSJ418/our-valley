@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1030">
+<title>OUR VALLEY · 我们的山谷</title>
+<link rel="stylesheet" href="style.css?v=20260819g">
+</head>
+<body>
+<div id="app">
+  <section id="titleScreen" class="screen active">
+    <canvas id="starfield"></canvas>
+    <div class="title-banner left" style="background-image:url('assets/banner-left.png')"></div>
+    <div class="title-banner right" style="background-image:url('assets/banner-right.png')"></div>
+    <div class="title-wrap">
+      <img id="logoTitle" class="title-logo" src="assets/main-logo.png" alt="STARDEW VALLEY">
+      <p class="subtitle">三年了，地越种越熟，人越处越懂</p>
+      <p class="meta-line"><span>8.12 · 三周年</span><span class="dot">✦</span><span>七夕灯会节</span></p>
+      <p id="daysCount" class="days-count"></p>
+      <button id="enterBtn" class="pixel-btn">进入农场</button>
+    </div>
+  </section>
+  <section id="farmScreen" class="screen">
+    <canvas id="sky"></canvas>
+    <canvas id="fireCanvas"></canvas>
+    <header class="hud">
+      <span id="bagCount" class="bag">收获 0/9</span>
+      <div class="hud-right">
+        <button id="wishBtn" class="icon-btn" aria-label="心愿清单">📋</button>
+        <button id="calendarBtn" class="icon-btn" aria-label="山谷日历">📅</button>
+        <button id="musicBtn" class="icon-btn" aria-label="音乐开关">♪</button>
+      </div>
+    </header>
+    <div class="scene">
+      <div class="house"><img class="house-img" src="assets/farmhouse.png" alt="小屋"><span class="house-sign">点小屋看相册</span></div>
+      <button id="mailbox" class="mailbox hidden"><span class="mail-emoji">📮</span><span id="mailDot" class="dot-badge hidden"></span></button>
+      <div id="farmGrid" class="farm-grid"></div>
+      <div id="pond" class="pond" role="button" aria-label="池塘钓鱼"><span class="pond-emoji">💧</span><span class="pond-label">钓星星鱼</span></div>
+      <div id="mine" class="mine" role="button" aria-label="矿洞挖矿"><span class="mine-emoji">⛰️</span><span class="mine-label">三颗宝石</span></div>
+      <div id="npc" class="npc" role="button" aria-label="山谷第一村民"><span class="npc-emoji">👩‍🌾</span><span class="hearts" id="hearts">❤❤❤</span></div>
+    </div>
+    <div id="nightControls" class="night-controls hidden">
+      <span class="night-hint">夜晚了：点天空放烟花，或放一盏孔明灯</span>
+      <button id="lanternBtn" class="pixel-btn small">🏮 放孔明灯</button>
+    </div>
+    <footer class="foot">8.12 · 三周年 · 我们的山谷</footer>
+  </section>
+  <div id="cardModal" class="modal hidden">
+    <div class="card">
+      <div class="card-icon" id="cardIcon"></div>
+      <div class="card-meta"><span id="cardYear"></span><span id="cardSeason"></span></div>
+      <div class="card-date" id="cardDate"></div>
+      <p class="card-text" id="cardText"></p>
+      <button id="cardClose" class="pixel-btn small">收进背包</button>
+    </div>
+  </div>
+  <div id="letterModal" class="modal hidden">
+    <div class="letter">
+      <div class="seal">缘</div>
+      <h2 class="letter-title" id="letterTitle"></h2>
+      <div class="letter-body-wrap"><p class="letter-body" id="letterBody"></p></div>
+      <p class="letter-sign" id="letterSign"></p>
+      <button id="letterClose" class="pixel-btn small">合上信</button>
+    </div>
+  </div>
+  <div id="calendarModal" class="modal hidden">
+    <div class="calendar-box">
+      <div class="calendar-head">
+        <h3 class="calendar-title" id="calTitle"></h3>
+        <button id="calClose" class="pixel-btn small">关闭</button>
+      </div>
+      <div id="calWeek" class="cal-week"></div>
+      <div id="calGrid" class="cal-grid"></div>
+      <p id="calDetail" class="cal-detail"></p>
+    </div>
+  </div>
+
+  <div id="fishModal" class="modal hidden">
+    <div class="fish-box">
+      <h3 class="fish-title">池塘钓鱼</h3>
+      <div id="fishPond" class="fish-pond">
+        <div id="fishZone" class="fish-zone"></div>
+        <span id="fishIcon" class="fish-icon">🐟</span>
+      </div>
+      <p id="fishHint" class="fish-hint">等星星鱼游进发光区，点一下水面收竿</p>
+      <p id="fishCount" class="fish-count"></p>
+      <button id="fishClose" class="pixel-btn small">收竿离开</button>
+    </div>
+  </div>
+
+  <div id="pwModal" class="modal hidden">
+    <div class="pw-box">
+      <h3 class="pw-title">小屋相册</h3>
+      <p class="pw-hint" id="pwHint"></p>
+      <input id="pwInput" class="pw-input" type="password" placeholder="输入口令" autocomplete="off">
+      <button id="pwOk" class="pixel-btn small">打开相册</button>
+      <button id="pwCancel" class="pixel-btn small plain">取消</button>
+    </div>
+  </div>
+
+  <div id="galleryModal" class="modal hidden">
+    <div class="gallery-box">
+      <div class="gallery-head"><h3>我们的相册</h3><button id="galleryClose" class="pixel-btn small">关闭</button></div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <div id="mineModal" class="modal hidden">
+    <div class="mine-box">
+      <div class="mine-head"><h3>云隐矿洞</h3><button id="mineClose" class="pixel-btn small">离开</button></div>
+      <div id="mineGems" class="mine-gems"></div>
+      <div id="mineGrid" class="mine-grid"></div>
+      <p id="mineHint" class="mine-hint">点石头挖矿 · 三颗宝石藏在里面（对应我们的三年），集齐有惊喜</p>
+    </div>
+  </div>
+
+  <div id="bagModal" class="modal hidden">
+    <div class="bag-box">
+      <div class="bag-head"><h3>背包 · 已收获的回忆</h3><button id="bagClose" class="pixel-btn small">关闭</button></div>
+      <div id="bagList" class="bag-list"></div>
+    </div>
+  </div>
+
+  <div id="wishModal" class="modal hidden">
+    <div class="wish-box">
+      <div class="wish-head"><h3>想一起做的事</h3><button id="wishClose" class="pixel-btn small">收好清单</button></div>
+      <p class="wish-sub">勾上的，就算约好了 ✍</p>
+      <ul id="wishList" class="wish-list"></ul>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+</div>
+<script src="data.js?v=20260819g"></script>
+<script src="main.js?v=20260819g"></script>
+</body>
+</html>
